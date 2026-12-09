@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cdip-segmentation"
+version = "0.2.0"
+description = "Segmentation (SAM2) on learned-codec latent representations (Compressed-Domain Image Processing)"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [{ name = "Nicolas Vasconcellos" }]
+license = { text = "Apache-2.0" }
+# YOLO-SAM 2 / SAM 2 (cdip-sam2, folder given by CDIP_YOLO_SAM2) and the JPEG AI reference software (CDIP_JPEGAI_VM)
+# are external and not installed from here.
+dependencies = [
+    "cdip-core @ git+https://github.com/nicoVascon/cdip-core.git@v0.3.4",
+    "ultralytics @ git+https://github.com/nicoVascon/cdip-yolo.git@v0.1.3",
+    "numpy",
+    "torch",
+    "torchvision",
+    "opencv-python",
+    "pillow",
+    "matplotlib",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "plotly",
+    "pyyaml",
+    "yaml-config-override",
+    "optuna",
+    "ptflops",
+    "tensorboard",
+]
+
+# The repository root is the `cdip_segmentation` package: SAM2/Models/DomainTranslator.py is imported as
+# cdip_segmentation.SAM2.Models.DomainTranslator. Scripts are still run directly (python SAM2/Training/...).
+[tool.setuptools]
+package-dir = { "cdip_segmentation" = "." }
+packages = [
+    "cdip_segmentation",
+    "cdip_segmentation.SAM2",
+    "cdip_segmentation.SAM2.Models",
+    "cdip_segmentation.SAM2.Training",
+    "cdip_segmentation.SAM2.Utils",
+]

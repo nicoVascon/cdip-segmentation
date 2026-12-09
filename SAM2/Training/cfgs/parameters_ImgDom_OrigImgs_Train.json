@@ -1,0 +1,57 @@
+{
+    "General": {
+        "Experiment_Name": "Train_SAM2_Example",
+        "Train": false,
+        "Plot_Segmentation": false,
+        "TensorBoard": true
+    },
+    "Directories": {
+        "base_algorithm_dir": "${CDIP_RESULTS}/Segmentation/SAM2/results/"
+    },
+    "Fine_Tuning": {
+        "enable": false
+    },
+    "Dataset": {
+        "Directory": {
+            "train": "${CDIP_WORKSPACE}/Segmentation/datasets/CVC-ClinicDB/CVC_clinicdb/JPEG-AI/OrigImgs/ImgDom/images/train",
+            "val": "${CDIP_WORKSPACE}/Segmentation/datasets/CVC-ClinicDB/CVC_clinicdb/JPEG-AI/OrigImgs/ImgDom/images/val",
+            "test": "${CDIP_WORKSPACE}/Segmentation/datasets/CVC-ClinicDB/CVC_clinicdb/JPEG-AI/OrigImgs/ImgDom/images/test",
+            "masks": "${CDIP_WORKSPACE}/Segmentation/datasets/CVC-ClinicDB/CVC_clinicdb/PNG/Ground Truth"
+        },
+        "latRepCfg": {
+            "enable": false,
+            "use_OrigImgs": true,
+            "orig_img_size": [288, 384, 3],
+            "DL_Seed": null
+        },
+        "Seed": 123
+    },
+    "Hardware": {
+        "GPU": 0
+    },
+    "ReduceLROnPlateau": {
+        "mode": "max",
+        "factor": 0.5,
+        "patience": 2,
+        "threshold": 0.0001,
+        "threshold_mode": "abs",
+        "cooldown": 0,
+        "min_lr": 0.0000000001,
+        "eps": 0
+    },
+    "SOLVER": {
+        "BASE_LR": 0.0025,
+        "IMS_PER_BATCH": 2,
+        "epochs": 10000,
+        "early_stopping": {
+            "patience": 12,
+            "verbose": true,
+            "delta": 0.0001,
+            "rel_delta": false
+        }
+    },
+    "MODEL": {
+        "weights": "./checkpoints/sam2_hiera_large.pt",
+        "cfg_file": "sam2_hiera_l.yaml"
+    }
+}

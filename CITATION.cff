@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article."
+title: "cdip-segmentation: ProMIC segmentation (SAM 2) on JPEG AI latent representations (code)"
+authors:
+  - given-names: Nicolas D.
+    family-names: Vasconcellos
+  - given-names: Luis M. N.
+    family-names: Tavora
+  - given-names: Rolando
+    family-names: Miragaia
+  - given-names: Carlos
+    family-names: Grilo
+  - given-names: Lucas A.
+    family-names: Thomaz
+license: Apache-2.0
+repository-code: "https://github.com/nicoVascon/cdip-segmentation"
+preferred-citation:
+  type: article
+  title: "Efficient Medical Image Analysis in the JPEG-AI Compressed Domain"
+  authors:
+    - given-names: Nicolas D.
+      family-names: Vasconcellos
+    - given-names: Luis M. N.
+      family-names: Tavora
+    - given-names: Rolando
+      family-names: Miragaia
+    - given-names: Carlos
+      family-names: Grilo
+    - given-names: Lucas A.
+      family-names: Thomaz
+  journal: "IEEE Access"
+  volume: 14
+  start: 148358
+  end: 148380
+  year: 2026
+  doi: "10.1109/ACCESS.2026.3736317"
+  url: "https://ieeexplore.ieee.org/document/11703593"

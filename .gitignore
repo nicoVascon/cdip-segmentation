@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+*venv*/
+# experiment outputs and weights (publish weights on Zenodo / Hugging Face instead)
+results*/
+runs/
+*.pth
+*.pt
+*.ckpt
+*.db
+# debug outputs
+*.pkl
+
+# local paths (see core/cdip_paths.example.yaml)
+cdip_paths.yaml
